@@ -79,6 +79,484 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .links{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
 footer{text-align:center;padding:2rem 1rem 3rem;font-weight:300;opacity:.6;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){.in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Mobile and tablet layout corrections */
+html, body { width:100%; max-width:100%; min-width:0; }
+body { overflow-x:hidden; }
+img, video, iframe { max-width:100%; }
+@media (max-width: 767px) {
+  .hero {
+    width:100%; min-height:620px; height:auto; min-height:100svh;
+    padding:0 1.1rem; overflow:hidden;
+  }
+  nav {
+    width:100%; gap:.8rem; justify-content:space-between;
+    flex-wrap:wrap; font-size:.78rem; padding-top:1.2rem;
+  }
+  .hero h1 {
+    white-space:normal; overflow:visible; width:100%;
+    font-size:clamp(2.5rem, 11vw, 4.5rem);
+    line-height:1.02; margin-top:2rem; text-align:left;
+    overflow-wrap:anywhere;
+  }
+  .portrait {
+    width:min(68vw, 300px); left:50%; top:48%; bottom:auto;
+    translate:-50% -35%;
+  }
+  .bar {
+    width:100%; gap:1rem; align-items:flex-end;
+    padding:0 0 1.5rem; margin-top:auto; flex-wrap:wrap;
+  }
+  .bar p { max-width:58%; font-size:.78rem; }
+  .bar .pill { padding:.65rem 1.1rem; font-size:.7rem; }
+  .mq { width:100%; padding:3rem 0 1.5rem; gap:.55rem; }
+  .chip { width:150px; height:82px; font-size:1.35rem; border-radius:1rem; }
+  .about {
+    width:100%; min-height:auto; padding:4.5rem 1.1rem;
+    gap:1.7rem;
+  }
+  .hg {
+    width:100%; max-width:100%; white-space:normal;
+    overflow-wrap:anywhere; font-size:clamp(2rem, 9vw, 3.4rem);
+    line-height:1.05;
+  }
+  .about p { width:100%; max-width:100%; font-size:1rem; }
+  .facts { width:100%; grid-template-columns:minmax(0,1fr); }
+  .facts div { width:100%; border-radius:1.2rem; padding:1rem 1.1rem; }
+  .light, .proj, .dark {
+    width:100%; max-width:100%; padding-left:1rem; padding-right:1rem;
+    border-radius:2rem 2rem 0 0;
+  }
+  .light .hg, .proj>.hg { margin-bottom:2rem; }
+  .list, .skills, .cols { width:100%; max-width:100%; }
+  .item { gap:1rem; padding:1.5rem 0; }
+  .num { font-size:2.5rem; min-width:1em; }
+  .item h3 { font-size:1rem; overflow-wrap:anywhere; }
+  .item p { font-size:.9rem; }
+  .tags { gap:.4rem; }
+  .tags span { font-size:.78rem; padding:.25rem .65rem; }
+  .skills { gap:2rem; }
+  .proj { margin-top:-1.5rem; }
+  .wrap { height:auto; min-height:0; }
+  .card { position:relative; top:auto; width:100%; max-width:100%; margin:0 auto 1rem;
+    border-radius:1.5rem; padding:1rem; transform:none !important; }
+  .top { gap:.6rem; }
+  .top h3 { min-width:0; font-size:1.15rem; }
+  .body { width:100%; grid-template-columns:minmax(0,1fr); }
+  .ph { width:100%; min-width:0; border-radius:1rem; }
+  .cols { grid-template-columns:minmax(0,1fr); margin-top:1.5rem; }
+  .box { width:100%; }
+  .dark { padding-top:3.5rem; padding-bottom:3.5rem; }
+  .links { width:100%; gap:.7rem; }
+  .links a { max-width:100%; }
+  footer { width:100%; padding-left:1rem; padding-right:1rem; }
+}
+@media (max-width: 380px) {
+  nav { font-size:.7rem; gap:.45rem; }
+  .hero h1 { font-size:2.35rem; }
+  .bar p { max-width:100%; }
+  .bar { align-items:flex-start; }
+}
+
+/* =====================================
+   FINAL MOBILE RESPONSIVE CSS
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 320px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+@media screen and (max-width: 1024px) {
+
+    .hero {
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero h1 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: clamp(48px, 10vw, 100px);
+    }
+
+    .portrait {
+        width: min(45vw, 400px);
+    }
+
+    .light,
+    .proj,
+    .dark {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* MOBILE */
+@media screen and (max-width: 767px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+        padding: 20px 5px;
+        font-size: 13px;
+    }
+
+    /* Hero section */
+    .hero {
+        width: 100%;
+        min-height: 100svh;
+        height: auto;
+        padding: 0 18px;
+        overflow: hidden;
+    }
+
+    .hero h1 {
+        width: 100%;
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: break-word;
+        font-size: clamp(38px, 10vw, 65px);
+        line-height: 1.05;
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .portrait {
+        width: min(65vw, 280px);
+        max-width: 100%;
+        left: 50%;
+        top: 52%;
+        bottom: auto;
+        translate: -50% -40%;
+    }
+
+    .bar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-top: auto;
+        padding-bottom: 25px;
+    }
+
+    .bar p {
+        max-width: 60%;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .bar .pill {
+        padding: 10px 15px;
+        font-size: 10px;
+    }
+
+    /* Skills marquee */
+    .mq {
+        width: 100%;
+        overflow: hidden;
+        padding: 45px 0 25px;
+    }
+
+    .row {
+        width: max-content;
+        gap: 10px;
+    }
+
+    .chip {
+        width: 140px;
+        height: 80px;
+        font-size: 20px;
+    }
+
+    /* About section */
+    .about {
+        width: 100%;
+        min-height: auto;
+        padding: 65px 18px;
+        gap: 25px;
+    }
+
+    .about p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .facts {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .facts div {
+        width: 100%;
+        padding: 18px;
+    }
+
+    /* Section headings */
+    .hg {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(32px, 9vw, 52px);
+        line-height: 1.1;
+        overflow-wrap: break-word;
+    }
+
+    /* Education and Skills */
+    .light {
+        width: 100%;
+        padding: 60px 18px;
+        border-radius: 28px 28px 0 0;
+    }
+
+    .list,
+    .skills {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .item {
+        width: 100%;
+        display: flex;
+        gap: 14px;
+        padding: 25px 0;
+    }
+
+    .item > div:last-child {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .item h3 {
+        font-size: 17px;
+        overflow-wrap: break-word;
+    }
+
+    .item p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .num {
+        font-size: 38px;
+        min-width: 35px;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .tags span {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .skills {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Projects */
+    .proj {
+        width: 100%;
+        padding: 60px 18px 40px;
+        border-radius: 28px 28px 0 0;
+        margin-top: -20px;
+    }
+
+    .wrap {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .card {
+        position: relative;
+        top: auto;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 20px;
+        padding: 16px;
+        border-radius: 22px;
+        transform: none !important;
+    }
+
+    .top {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .top .num {
+        font-size: 38px;
+    }
+
+    .top h3 {
+        flex: 1 1 100%;
+        min-width: 0;
+        font-size: 18px;
+        overflow-wrap: break-word;
+    }
+
+    .body {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .col {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ph {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+        border-radius: 18px;
+        font-size: 14px;
+    }
+
+    .h1 {
+        height: auto;
+        min-height: 120px;
+    }
+
+    .h2 {
+        height: auto;
+        min-height: 150px;
+    }
+
+    .h3 {
+        height: 180px;
+    }
+
+    /* Experience */
+    .dark {
+        width: 100%;
+        padding: 55px 18px;
+    }
+
+    .cols {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .box {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    /* CV and Contact */
+    .center {
+        width: 100%;
+        gap: 22px;
+    }
+
+    .center p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 15px !important;
+    }
+
+    .links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .links a {
+        font-size: 12px;
+        padding: 12px 18px;
+    }
+
+    footer {
+        width: 100%;
+        padding: 25px 15px;
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+@media screen and (max-width: 380px) {
+
+    nav {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .portrait {
+        width: 65vw;
+    }
+
+    .bar {
+        align-items: flex-start;
+    }
+
+    .bar p {
+        max-width: 100%;
+    }
+
+    .item {
+        gap: 10px;
+    }
+
+    .item .num {
+        font-size: 30px;
+    }
+
+    .links a {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+}
+
 </style></head><body>
 <header class="hero" id="home">
 <nav class="in" style="--y:-20px"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
