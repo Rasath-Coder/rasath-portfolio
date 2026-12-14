@@ -570,6 +570,22 @@ img {
     .about #at { max-width: 560px; font-size: 1rem; }
     .about .facts { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 }
+
+/* Hero responsive layout: keep the entire heading inside the viewport. */
+.hero { height: 100svh; min-height: 560px; }
+.hero h1 { font-size: clamp(2rem, 12.5vw, 220px); text-align:center; white-space:nowrap; overflow:visible; line-height:1.08; flex-shrink:0; }
+.hero .portrait { width:min(38vw, 520px, 60svh); }
+.hero .bar p { max-width:min(25vw, 320px); }
+@media (max-width:767px) {
+ .hero { height:auto; min-height:100svh; display:flex; gap:clamp(16px, 3vh, 30px); padding:0 18px 24px; }
+ .hero nav { flex:0 0 auto; padding:20px 0 0; }
+ .hero h1 { margin:0; font-size:clamp(1.5rem, 10.5vw, 80px); white-space:nowrap; }
+ .hero .portrait { position:relative; left:auto; top:auto; bottom:auto; translate:none; width:min(72vw, 320px, 43svh); margin:auto auto 0; order:2; }
+ .hero .bar { order:3; margin:0; padding:0; flex-direction:column; align-items:center; text-align:center; gap:18px; }
+ .hero .bar p { max-width: min(100%, 320px); font-size:14px; }
+ .hero .bar .pill { font-size:12px; padding:12px 22px; }
+}
+
 </style></head><body>
 <header class="hero" id="home">
 <nav class="in" style="--y:-20px"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
@@ -676,7 +692,20 @@ function tick(){
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
 /* magnet */
 const m=$("#mag"),P=150,S=3;
-addEventListener("mousemove",e=>{if(calm)return;const b=m.parentElement.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=Math.abs(cx-e.clientX),dy=Math.abs(cy-e.clientY);
+addEventListener("mousemove",e=>{if(calm||matchMedia("(max-width:767px), (pointer:coarse)").matches)return;const b=m.parentElement.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,dx=Math.abs(cx-e.clientX),dy=Math.abs(cy-e.clientY);
  if(dx<b.width/2+P&&dy<b.height/2+P){m.style.transition="transform .3s ease-out";m.style.transform=`translate3d(${(e.clientX-cx)/S}px,${(e.clientY-cy)/S}px,0)`}
  else{m.style.transition="transform .6s ease-in-out";m.style.transform="translate3d(0,0,0)"}});
+
+/* Measure the rendered heading, not an estimated character width. */
+const heroTitle=document.querySelector('.hero h1');
+function fitHeroTitle(){
+ heroTitle.style.fontSize='';
+ const available=heroTitle.clientWidth;
+ const range=document.createRange(); range.selectNodeContents(heroTitle);
+ const width=range.getBoundingClientRect().width;
+ if(width>available-4 && available>4) heroTitle.style.fontSize=(parseFloat(getComputedStyle(heroTitle).fontSize)*(available-4)/width)+'px';
+}
+fitHeroTitle(); addEventListener('resize',fitHeroTitle);
+if(document.fonts) document.fonts.ready.then(fitHeroTitle);
+
 </script></body></html>
