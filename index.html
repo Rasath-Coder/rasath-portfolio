@@ -170,7 +170,7 @@ html,
 body {
     width: 100%;
     max-width: 100%;
-    min-width: 320px;
+    min-width: 0;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
@@ -557,6 +557,19 @@ img {
     }
 }
 
+/* About: allow normal word wrapping at every viewport width. */
+.about { min-width: 0; }
+.about #at {
+    width: 100%; max-width: 720px; min-width: 0;
+    margin-inline: auto; white-space: normal;
+    overflow-wrap: break-word; text-align: center;
+}
+.about .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about .facts > div { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 767px) {
+    .about #at { max-width: 560px; font-size: 1rem; }
+    .about .facts { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+}
 </style></head><body>
 <header class="hero" id="home">
 <nav class="in" style="--y:-20px"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
@@ -645,7 +658,7 @@ $("#cards").innerHTML=projects.map((p,i)=>`<div class="wrap"><article class="car
 <div class="ph h3"><div><b>Screenshot</b>Coming soon</div></div></div></article></div>`).join("");
 /* char reveal */
 const at=$("#at"),txt=at.textContent;at.setAttribute("aria-label",txt);
-at.innerHTML=[...txt].map(c=>`<span class="ch" aria-hidden="true">${c===" "?"&nbsp;":c}</span>`).join("");
+at.innerHTML=[...txt].map(c=>`<span class="ch" aria-hidden="true">${c===" "?" ":c}</span>`).join("");
 const chars=[...at.children];
 /* fade in */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"50px"});
